@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Auto complete",
+  "version": "1.0.0",
+  "description": "auto-complete extension",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>", "https://generativelanguage.googleapis.com/*"],
+  "background": {
+    "service_worker": "Background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["Contents/event.js", "Contents/autoComplete.js", "Contents/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "icons": {
+    "48": "assets/homepage.jpeg"
+  }
+}
